@@ -1,0 +1,24 @@
+{
+  "name": "techmithra-billing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Techmithra GST Billing — Smart Billing. Simple Business. Multi-tenant GST billing and business management SaaS.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "start": "npm run start --workspace=apps/web",
+    "start:web": "npm run start --workspace=apps/web",
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

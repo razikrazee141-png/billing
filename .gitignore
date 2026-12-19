@@ -1,0 +1,36 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.expo/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs & debug
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Supabase local temp
+supabase/.temp/
+supabase/.branches/
+
+# Local standalone dev store
+.local-data/
+
+# Testing
+coverage/
