@@ -27,7 +27,16 @@ export async function POST(request: NextRequest) {
   if (getSupabaseEnv().isConfigured) {
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return apiError(error.message, 401);
+    if (error) {
+      if (error.message.toLowerCase().includes('email not confirmed')) {
+        return apiError(
+          'Email confirmation is enabled in Supabase. Turn off Confirm email in Authentication settings to use email and password sign-in.',
+          403,
+          { code: 'email_confirmation_enabled' },
+        );
+      }
+      return apiError(error.message, 401);
+    }
     return NextResponse.json({ ok: true });
   }
 
@@ -35,14 +44,6 @@ export async function POST(request: NextRequest) {
   const user = store.users.find((u) => u.email.toLowerCase() === email);
   if (!user || !verifyPassword(password, user.passwordHash)) {
     return apiError('Invalid email or password.', 401);
-  }
-
-  if (!user.emailVerified) {
-    return apiError(
-      'Please verify your email address before signing in.',
-      403,
-      { code: 'email_not_verified', email: user.email },
-    );
   }
 
   const hasOrg = store.organization_users.some(

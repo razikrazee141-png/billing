@@ -27,7 +27,7 @@ enable_signup = true
 [auth.email]
 enable_signup = true
 double_confirm_changes = true
-enable_confirmations = true
+enable_confirmations = false
 
 # Optional: send local dev auth emails via Resend SMTP when RESEND_API_KEY is set
 # [auth.email.smtp]

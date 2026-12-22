@@ -8,7 +8,7 @@
 2. **Android Application Second (`apps/android`):** React Native + Expo companion app reusing `packages/*` (`shared-types`, `validation`, `gst-engine`, `billing-core`, `design-tokens`), adding barcode scanning, Bluetooth thermal printing, and offline draft sync.
 
 ## Core Modules
-- **A. Auth & Onboarding:** Email signup/login, verification, password reset, business profile, GSTIN, business type, FY settings, branches, staff invitations.
+- **A. Auth & Onboarding:** Email/password signup and login, password reset, business profile, GSTIN, business type, FY settings, branches, staff invitations.
 - **B. Dashboard:** Server-computed sales, purchases, monthly revenue, receivables/payables, expenses, low stock, recent transactions, payment breakdown.
 - **C. Products:** SKU, barcode, HSN/SAC, GST rate, purchase/selling/MRP, variants, units, opening/min stock.
 - **D. GST Billing & Invoicing:** Tax invoice, Bill of Supply, Non-GST, Proforma, Credit/Debit Notes; intra-state (CGST+SGST) vs inter-state (IGST), cess, inclusive/exclusive tax, line & invoice discounts, rounding, immutable finalized invoices, atomic numbering.

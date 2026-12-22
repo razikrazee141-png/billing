@@ -9,13 +9,11 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [needsVerification, setNeedsVerification] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setNeedsVerification(false);
     setLoading(true);
     try {
       const res = await fetch('/api/v1/auth/login', {
@@ -26,9 +24,6 @@ export default function LoginPage() {
       const json = await res.json();
       if (!res.ok) {
         setError(json.error ?? 'Sign in failed');
-        if (json.details?.code === 'email_not_verified') {
-          setNeedsVerification(true);
-        }
         return;
       }
       router.push(json.redirectTo || '/dashboard');
@@ -57,15 +52,7 @@ export default function LoginPage() {
 
         {error && (
           <div className="mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-            <div>{error}</div>
-            {needsVerification && (
-              <Link
-                href={`/verify-email?email=${encodeURIComponent(email)}`}
-                className="inline-block mt-1.5 font-semibold underline text-red-800"
-              >
-                Verify or resend verification email →
-              </Link>
-            )}
+            {error}
           </div>
         )}
 
@@ -110,12 +97,6 @@ export default function LoginPage() {
           New to Techmithra?{' '}
           <Link href="/register" className="text-[#0F4C81] font-semibold hover:underline">
             Create an account
-          </Link>
-        </p>
-        <p className="mt-2 text-center text-xs text-slate-500">
-          Didn&apos;t receive your confirmation link?{' '}
-          <Link href="/verify-email" className="text-[#0F4C81] hover:underline">
-            Resend verification email
           </Link>
         </p>
       </div>

@@ -29,14 +29,12 @@ export default function RegisterPage() {
       }
 
       if (json.hasSession) {
-        router.push('/onboarding');
+        router.push(json.redirectTo || '/onboarding');
         router.refresh();
       } else {
-        const params = new URLSearchParams({ email });
-        if (json.devVerifyUrl) {
-          params.set('devVerifyUrl', json.devVerifyUrl);
-        }
-        router.push(`/verify-email?${params.toString()}`);
+        setError(
+          'Email confirmation is still enabled in Supabase. Turn off Confirm email in Authentication → Sign In / Providers, then try again.',
+        );
       }
     } catch {
       setError('Unable to create account. Please try again.');
