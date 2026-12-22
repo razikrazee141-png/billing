@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { amountInWordsINR, formatINR, getStateName } from '@techmithra/billing-core';
+import Image from 'next/image';
 import {
   CheckCircle2,
   CreditCard,
@@ -50,12 +51,17 @@ interface InvoiceItemRow {
   line_total: number;
 }
 
+interface OrganizationBranding {
+  logo_url: string | null;
+}
+
 type PrintLayout = 'modern' | 'professional' | 'thermal_80' | 'thermal_58';
 
 export default function InvoiceDetailPage() {
   const params = useParams<{ id: string }>();
   const [invoice, setInvoice] = useState<InvoiceDetail | null>(null);
   const [items, setItems] = useState<InvoiceItemRow[]>([]);
+  const [organization, setOrganization] = useState<OrganizationBranding | null>(null);
   const [layout, setLayout] = useState<PrintLayout>('modern');
   const [loading, setLoading] = useState(true);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
@@ -77,6 +83,7 @@ export default function InvoiceDetailPage() {
       const json = await res.json();
       setInvoice(json.invoice);
       setItems(json.items ?? []);
+      setOrganization(json.organization ?? null);
       setPayAmount(String(json.invoice?.balance_amount ?? 0));
     }
     setLoading(false);
@@ -261,7 +268,18 @@ export default function InvoiceDetailPage() {
             layout === 'professional' ? 'border-slate-900 border-b-2' : 'border-slate-200'
           } ${isThermal ? 'flex-col text-center' : 'flex-row items-start'}`}
         >
-          <div>
+          <div className={`flex gap-3 ${isThermal ? 'flex-col items-center text-center' : 'items-start'}`}>
+            {organization?.logo_url && (
+              <Image
+                src={organization.logo_url}
+                alt={`${biz.name || 'Company'} logo`}
+                width={isThermal ? 48 : 72}
+                height={isThermal ? 48 : 72}
+                unoptimized
+                className={`${isThermal ? 'h-12 w-12' : 'h-16 w-16'} shrink-0 rounded-md object-contain`}
+              />
+            )}
+            <div>
             <h2 className="text-xl font-extrabold text-[#0A2540]">{biz.name || 'Business'}</h2>
             {biz.gstin && (
               <div className="text-xs font-semibold text-slate-800 font-mono-num mt-0.5">
@@ -277,6 +295,7 @@ export default function InvoiceDetailPage() {
               </div>
             )}
             {biz.phone && <div className="text-xs text-slate-600">Ph: {biz.phone}</div>}
+            </div>
           </div>
 
           <div className={isThermal ? 'text-center' : 'text-right'}>

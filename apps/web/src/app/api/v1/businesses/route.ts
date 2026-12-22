@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
         pincode: v.pincode ?? null,
         phone: v.phone ?? null,
         email: v.email || null,
+        logo_url: null,
         invoice_prefix: v.invoicePrefix || 'TM',
         financial_year_start_month: v.financialYearStartMonth || 4,
         bank_name: null,

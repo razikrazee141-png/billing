@@ -18,6 +18,7 @@ export interface TenantOrganization {
   pincode: string | null;
   phone: string | null;
   email: string | null;
+  logo_url: string | null;
   invoice_prefix: string;
   financial_year_start_month: number;
   bank_name: string | null;
@@ -87,6 +88,7 @@ function ensureLocalGuestWorkspace(store: LocalStoreData): { id: string; email: 
       pincode: '560038',
       phone: '+91 98765 43210',
       email: 'billing@techmithra.in',
+      logo_url: null,
       invoice_prefix: 'TM',
       financial_year_start_month: 4,
       bank_name: 'HDFC Bank',
@@ -261,7 +263,7 @@ export async function requireTenantContext(
   const { data: memberships, error: memberError } = await supabase
     .from('organization_users')
     .select(
-      'organization_id, role, is_active, organizations!inner(id, name, legal_name, business_category, gst_registration_type, gstin, state_code, address_line1, city, pincode, phone, email, invoice_prefix, financial_year_start_month, bank_name, bank_account_number, bank_ifsc, upi_id, terms_and_conditions)',
+      'organization_id, role, is_active, organizations!inner(id, name, legal_name, business_category, gst_registration_type, gstin, state_code, address_line1, city, pincode, phone, email, logo_url, invoice_prefix, financial_year_start_month, bank_name, bank_account_number, bank_ifsc, upi_id, terms_and_conditions)',
     )
     .eq('user_id', auth.user.id)
     .eq('is_active', true);

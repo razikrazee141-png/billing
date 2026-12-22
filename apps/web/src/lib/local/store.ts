@@ -31,6 +31,7 @@ export interface LocalOrganization {
   pincode: string | null;
   phone: string | null;
   email: string | null;
+  logo_url: string | null;
   invoice_prefix: string;
   financial_year_start_month: number;
   bank_name: string | null;

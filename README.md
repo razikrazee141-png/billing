@@ -28,7 +28,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Apply the SQL migrations in `supabase/migrations/`. For email/password signup and login without an email-confirmation step, open **Authentication → Sign In / Providers → Email** in Supabase and turn off **Confirm email**. Hosted Supabase projects enable it by default; without this setting, Supabase will not create a sign-in session after signup. Disabling confirmation allows people to register with an email address they do not own, so do not use email ownership as an authorization check. Optional email, Razorpay, and WhatsApp integrations need their own credentials; keep server secrets out of `NEXT_PUBLIC_*` variables. See [docs/SECURITY.md](docs/SECURITY.md), [docs/DATABASE.md](docs/DATABASE.md), and [docs/API.md](docs/API.md).
+Apply the SQL migrations in `supabase/migrations/`. If the base schema is already installed, apply `0005_company_logos.sql` to enable logo uploads. For email/password signup and login without an email-confirmation step, open **Authentication → Sign In / Providers → Email** in Supabase and turn off **Confirm email**. Hosted Supabase projects enable it by default; without this setting, Supabase will not create a sign-in session after signup. Disabling confirmation allows people to register with an email address they do not own, so do not use email ownership as an authorization check. Optional email, Razorpay, and WhatsApp integrations need their own credentials; keep server secrets out of `NEXT_PUBLIC_*` variables. See [docs/SECURITY.md](docs/SECURITY.md), [docs/DATABASE.md](docs/DATABASE.md), and [docs/API.md](docs/API.md).
 
 ## Useful commands
 
